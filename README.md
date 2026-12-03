@@ -14,3 +14,9 @@ Download the manifest and its referenced assets from the same immutable Git comm
 This repository currently supports development upload/download verification. It is not yet connected to application auto-update or source installation. Scripts still require the application's compatible Spider host and dependencies; the release does not ship that runtime. Do not use development keys for production.
 
 No plaintext source manifests, scripts, configuration, GitHub credentials, RSA private keys, or signing private keys are published here. A client that holds the RSA decryption key can recover the contents; this is not an anti-reverse-engineering mechanism.
+
+## Signed application repository
+
+- `v1/` is the application repository using the trusted Ed25519 root, signed `timestamp.json`, and encrypted index/blob format from `allvideo-repo/1`. Consumers must verify the trusted root and timestamp signatures before decrypting the index.
+- Current signed application repository version: 4; 230 source entries.
+- `releases/dev-1` and `releases/dev-2` are separate historical development-envelope collections and are not the application trust chain.
